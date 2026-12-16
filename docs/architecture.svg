@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="738" height="948" viewBox="0 0 738 948" role="img" aria-labelledby="title description">
+  <title id="title">An outer control loop for coding agents · Architecture and data flow</title>
+  <desc id="description">Trigger: CI failure event → Verifier runs tests. Verifier runs tests → Separate reviewer diff size, safety, re-verify (green). Verifier runs tests → turn cap or token budget hit? (failures). turn cap or token budget hit? → Escalate to human (yes). turn cap or token budget hit? → Agent proposes patch sees failure + summaries only (no). Agent proposes patch sees failure + summaries only → Apply patch on working copy. Apply patch on working copy → Compact context: one-line turn summary. Compact context: one-line turn summary → Verifier runs tests. Separate reviewer diff size, safety, re-verify → Open pull request unified diff (approved). Separate reviewer diff size, safety, re-verify → Escalate to human (rejected).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="736" height="946" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M484,68.29 C484,78.43 484,89.78 484,100.66" class="edge-bg"/><path d="M484,68.29 C484,78.43 484,89.78 484,100.66" class="edge"/><polygon class="arrow" points="487.6,100.32 484,110.62 480.39,100.32"/></g>
+    <g class="gray"><path d="M421.94,183.41 C380.34,205.81 325.12,235.55 279.93,259.88" class="edge-bg"/><path d="M421.94,183.41 C380.34,205.81 325.12,235.55 279.93,259.88" class="edge"/><polygon class="arrow" points="281.71,263.02 270.93,264.73 278.29,256.67"/></g>
+    <g class="gray"><path d="M484,183.41 C484,203.61 484,229.77 484,252.56" class="edge-bg"/><path d="M484,183.41 C484,203.61 484,229.77 484,252.56" class="edge"/><polygon class="arrow" points="487.6,252.36 484,262.66 480.39,252.36"/></g>
+    <g class="green"><path d="M458.4,343.44 C442.93,366.08 423.1,395.09 406.78,418.97" class="edge-bg"/><path d="M458.4,343.44 C442.93,366.08 423.1,395.09 406.78,418.97" class="edge"/><polygon class="arrow" points="409.85,420.87 401.06,427.34 403.9,416.8"/></g>
+    <g class="red"><path d="M500.37,343.15 C515.98,384.57 533.53,452.37 507,503 499.5,517.32 488.77,529.91 476.56,540.86" class="edge-bg"/><path d="M500.37,343.15 C515.98,384.57 533.53,452.37 507,503 499.5,517.32 488.77,529.91 476.56,540.86" class="edge"/><polygon class="arrow" points="479.24,543.32 469.02,547.15 474.62,537.79"/></g>
+    <g class="gray"><path d="M401.15,649.47 C408.54,660.73 416.41,672.7 423.8,683.97" class="edge-bg"/><path d="M401.15,649.47 C408.54,660.73 416.41,672.7 423.8,683.97" class="edge"/><polygon class="arrow" points="426.8,681.96 429.44,692.55 420.77,685.92"/></g>
+    <g class="gray"><path d="M484.35,772.3 C492.84,783.45 502.26,795.85 511.2,807.61" class="edge-bg"/><path d="M484.35,772.3 C492.84,783.45 502.26,795.85 511.2,807.61" class="edge"/><polygon class="arrow" points="513.83,805.12 517.2,815.5 508.1,809.48"/></g>
+    <g class="gray"><path d="M596.42,818.51 C618.59,796.9 640,767.6 640,735.01 640,304 640,304 640,304 640,255.51 601.35,217.13 562.53,190.82" class="edge-bg"/><path d="M596.42,818.51 C618.59,796.9 640,767.6 640,735.01 640,304 640,304 640,304 640,255.51 601.35,217.13 562.53,190.82" class="edge"/><polygon class="arrow" points="561.04,194.16 554.36,185.53 564.97,188.11"/></g>
+    <g class="green"><path d="M178.57,343.44 C167.63,364.52 153.83,391.11 141.97,413.96" class="edge-bg"/><path d="M178.57,343.44 C167.63,364.52 153.83,391.11 141.97,413.96" class="edge"/><polygon class="arrow" points="145.19,415.58 137.25,423.06 138.79,412.26"/></g>
+    <g class="red"><path d="M248.23,343.22 C257.62,350.57 267.23,358.38 276,366 295.78,383.2 316.64,403.29 334.16,420.8" class="edge-bg"/><path d="M248.23,343.22 C257.62,350.57 267.23,358.38 276,366 295.78,383.2 316.64,403.29 334.16,420.8" class="edge"/><polygon class="arrow" points="336.59,418.12 341.29,427.97 331.47,423.2"/></g>
+    <g class="ink"><rect class="node" x="344" y="0" width="280" height="68" rx="14"/><circle class="well" cx="375" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(361.8,20.8) scale(.55)"/><text x="505" y="40" class="main">Trigger: CI failure event</text></g>
+    <g class="violet"><rect class="node" x="370" y="115" width="228" height="68" rx="14"/><circle class="well" cx="401" cy="149" r="20"/><use xlink:href="#i-shield" transform="translate(387.8,135.8) scale(.55)"/><text x="505" y="155" class="main">Verifier runs tests</text></g>
+    <g class="violet"><rect class="node" x="54" y="267" width="288" height="76" rx="14"/><circle class="well" cx="85" cy="305" r="20"/><use xlink:href="#i-shield" transform="translate(71.8,291.8) scale(.55)"/><text x="219" y="299.5" class="main">Separate reviewer</text><text x="219" y="322.5" class="sub">diff size, safety, re-verify</text></g>
+    <g class="amber"><rect class="node" x="368.5" y="267" width="231" height="76" rx="14"/><circle class="well" cx="399.5" cy="305" r="20"/><use xlink:href="#i-split" transform="translate(386.3,291.8) scale(.55)"/><text x="505" y="299.5" class="main">turn cap or</text><text x="505" y="322.5" class="sub">token budget hit?</text></g>
+    <g class="green"><rect class="node" x="258.5" y="431" width="235" height="68" rx="14"/><circle class="well" cx="289.5" cy="465" r="20"/><use xlink:href="#i-check" transform="translate(276.3,451.8) scale(.55)"/><text x="397" y="471" class="main">Escalate to human</text></g>
+    <g class="green"><rect class="node" x="223.5" y="550" width="291" height="99" rx="14"/><circle class="well" cx="254.5" cy="599.5" r="20"/><use xlink:href="#i-bars" transform="translate(241.3,586.3) scale(.55)"/><text x="390" y="582.5" class="main">Agent proposes patch</text><text x="390" y="605.5" class="sub">sees failure + summaries</text><text x="390" y="628.5" class="sub">only</text></g>
+    <g class="violet"><rect class="node" x="314" y="696.01" width="284" height="76" rx="14"/><circle class="well" cx="345" cy="734.01" r="20"/><use xlink:href="#i-loop" transform="translate(331.8,720.81) scale(.55)"/><text x="477" y="728.51" class="main">Apply patch on working</text><text x="477" y="751.51" class="main">copy</text></g>
+    <g class="green"><rect class="node" x="410.5" y="819.01" width="275" height="76" rx="14"/><circle class="well" cx="441.5" cy="857.01" r="20"/><use xlink:href="#i-bars" transform="translate(428.3,843.81) scale(.55)"/><text x="569" y="851.51" class="main">Compact context:</text><text x="569" y="874.51" class="sub">one-line turn summary</text></g>
+    <g class="blue"><rect class="node" x="0" y="427" width="232" height="76" rx="14"/><circle class="well" cx="31" cy="465" r="20"/><use xlink:href="#i-send" transform="translate(17.8,451.8) scale(.55)"/><text x="137" y="459.5" class="main">Open pull request</text><text x="137" y="482.5" class="sub">unified diff</text></g>
+    <g class="gray"><rect class="pill" x="379.03" y="210" width="67" height="30" rx="10"/><text x="412.53" y="230.6" class="badge">green</text></g>
+    <g class="gray"><rect class="pill" x="488" y="210" width="79" height="30" rx="10"/><text x="527.5" y="230.6" class="badge">failures</text></g>
+    <g class="green"><rect class="pill" x="446.85" y="370" width="48" height="30" rx="10"/><text x="470.85" y="390.6" class="badge">yes</text></g>
+    <g class="red"><rect class="pill" x="524.68" y="450" width="43" height="30" rx="10"/><text x="546.18" y="470.6" class="badge">no</text></g>
+    <g class="green"><rect class="pill" x="170.76" y="370" width="96" height="30" rx="10"/><text x="218.76" y="390.6" class="badge">approved</text></g>
+    <g class="red"><rect class="pill" x="319.58" y="370" width="85" height="30" rx="10"/><text x="362.08" y="390.6" class="badge">rejected</text></g>
+  </g>
+</svg>
