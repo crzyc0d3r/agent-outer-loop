@@ -1,12 +1,10 @@
-# agent-outer-loop
+# An outer control loop for coding agents
 
-A runnable, dependency-free demonstration of **loop engineering** — the loop
-*around* the agent loop. The inner loop (model → tool call → result → model,
-the [ReAct](https://arxiv.org/abs/2210.03629) pattern) was solved years ago.
-The part now being automated is *you*: the human who pastes the failing test
-into the agent, reads the fix, reruns the tests, and pastes the next failure
-back in. This repo implements that outer loop with every safeguard the human
-used to provide, made explicit in code.
+An outer loop runs tests, forwards failures to a coding agent and
+checks the revised code. The agent's inner loop follows the
+[ReAct](https://arxiv.org/abs/2210.03629) pattern of selecting a tool,
+reading its result and choosing the next action. This example demonstrates
+how the surrounding controller decides when to retry or stop.
 
 ## What it does and why
 
@@ -51,19 +49,7 @@ and Anthropic's [Building effective agents](https://www.anthropic.com/engineerin
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    T[Trigger: CI failure event] --> V[Verifier runs tests]
-    V -->|green| RV[Separate reviewer<br/>diff size, safety, re-verify]
-    V -->|failures| CAP{turn cap or<br/>token budget hit?}
-    CAP -->|yes| E[Escalate to human]
-    CAP -->|no| A[Agent proposes patch<br/>sees failure + summaries only]
-    A --> P[Apply patch on working copy]
-    P --> C[Compact context:<br/>one-line turn summary]
-    C --> V
-    RV -->|approved| PR[Open pull request<br/>unified diff]
-    RV -->|rejected| E
-```
+![An outer control loop for coding agents · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
